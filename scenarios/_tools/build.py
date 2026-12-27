@@ -13,8 +13,7 @@
    - 공통 헬퍼(_tools/nxt_helper.py 내용 그대로)
 2. 노트북을 실제로 실행해 출력까지 저장한다(--no-exec 이면 실행 안 함).
    실행 폴더는 레포 루트라서 로컬에서는 이 레포의 nxt_data_api 를 그대로 import 한다.
-   krx_data_api 는 설치된 패키지를 쓰고, KRX_ID/KRX_PW 는 환경변수 → 작업 폴더 .env →
-   (편집 가능 설치라면) krx-data-api 레포의 .env 순서로 찾는다. 계정 정보는 출력에 남지 않는다.
+   krx_data_api 는 설치된 패키지를 쓴다. NXT·KRX 모두 로그인이 필요 없다.
 
 사용
     python scenarios/_tools/build.py                       # 전체
@@ -87,8 +86,7 @@ def build(src_path: Path, execute: bool = True) -> Path:
     badge = f"[![Colab에서 열기](https://colab.research.google.com/assets/colab-badge.svg)]({url})"
     helper = (HERE / "nxt_helper.py").read_text(encoding="utf-8").strip()
     setup_md = ("## 0. 준비\n"
-                "넥스트레이드(NXT) 데이터는 로그인이 필요 없지만, KRX 정보데이터시스템은 2026-09부터 로그인해야 합니다. "
-                "Colab 왼쪽 🔑(Secrets)에 `KRX_ID`, `KRX_PW`를 등록하고 이 노트북의 액세스를 켠 뒤 "
+                "넥스트레이드(NXT)와 KRX 정보데이터시스템 모두 로그인이나 계정이 필요 없습니다(KRX는 2026-12-25부터). "
                 "아래 두 셀을 실행하세요. 두 번째 셀은 모든 시나리오에 공통인 헬퍼입니다(접어 두어도 됩니다).")
 
     nb = nbformat.v4.new_notebook()

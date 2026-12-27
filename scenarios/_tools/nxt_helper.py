@@ -1,24 +1,13 @@
 # ── NXT·KRX 헬퍼 (모든 시나리오 노트북 공통) ─────────────────────────────
-# NXT(넥스트레이드): nxt_data_api — 로그인 불필요.
-# KRX(정보데이터시스템): krx_data_api — 2026-09부터 로그인 필요.
-#   Colab: 왼쪽 🔑(Secrets)에 KRX_ID, KRX_PW 를 넣고 "노트북 액세스"를 켜세요. 값은 출력하지 않습니다.
-#   로컬: 환경변수 → 작업 폴더 .env → (편집 가능 설치라면) krx-data-api 레포의 .env 순서로 찾습니다.
-import os, sys, time
+# NXT(넥스트레이드): nxt_data_api, KRX(정보데이터시스템): krx_data_api
+# 둘 다 로그인이 필요 없습니다(KRX는 2026-12-25부터).
+import sys, time
 from datetime import date, datetime, timedelta
 
 import numpy as np
 import pandas as pd
 
 IN_COLAB = "google.colab" in sys.modules
-if IN_COLAB:
-    from google.colab import userdata
-    for _k in ("KRX_ID", "KRX_PW"):
-        try:
-            _v = userdata.get(_k)
-            if _v:
-                os.environ[_k] = _v
-        except Exception as _e:  # SecretNotFoundError / NotebookAccessError
-            print(f"Colab Secrets에서 {_k}를 읽지 못했습니다 ({type(_e).__name__}). 🔑에 등록하고 액세스를 켜세요.")
 
 from nxt_data_api import fetch as nxt_fetch, fetch_range as nxt_fetch_range
 from krx_data_api import fetch as krx_fetch
@@ -205,5 +194,4 @@ plt.rcParams["axes.unicode_minus"] = False
 plt.rcParams["axes.spines.top"] = False
 plt.rcParams["axes.spines.right"] = False
 
-print("NXT·KRX 준비 완료", "(Colab)" if IN_COLAB else "(로컬)",
-      "| KRX 계정:", "설정됨" if os.environ.get("KRX_ID") and os.environ.get("KRX_PW") else "없음 — KRX 호출이 거절됩니다")
+print("NXT·KRX 준비 완료", "(Colab)" if IN_COLAB else "(로컬)")

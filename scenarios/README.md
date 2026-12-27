@@ -21,8 +21,7 @@
 ## Colab에서 실행
 
 1. 목록의 노트북을 열고 상단 "Colab에서 열기" 배지를 누릅니다.
-2. 왼쪽 🔑(Secrets)에 `KRX_ID`, `KRX_PW`를 등록하고 노트북 액세스를 켭니다. KRX는 2026-09부터 로그인해야 데이터를 줍니다. 넥스트레이드는 로그인이 필요 없습니다.
-3. "0. 준비"의 두 셀을 실행하면 `nxt-data-api`와 `krx-data-api`를 GitHub에서 설치하고 공통 헬퍼를 불러옵니다.
+2. "0. 준비"의 두 셀을 실행하면 `nxt-data-api`와 `krx-data-api`를 GitHub에서 설치하고 공통 헬퍼를 불러옵니다.
 
 ## 로컬에서 고치고 다시 만들기
 
@@ -45,4 +44,4 @@ python scenarios/_tools/build.py --no-exec          # 실행 없이 노트북만
 python scenarios/_tools/show.py scenarios/1_nxt_vs_krx/01_daily_share.ipynb
 ```
 
-빌드는 레포 루트에서 노트북을 실행하므로 이 레포의 `nxt_data_api`를 그대로 씁니다. `krx_data_api`는 설치된 패키지를 쓰고, `KRX_ID`/`KRX_PW`를 환경변수 → 작업 폴더 `.env` → (편집 가능 설치라면) krx-data-api 레포의 `.env` 순서로 찾습니다. 계정 정보는 출력에 남지 않습니다. `nxt_helper.py`를 고치면 모든 노트북을 다시 빌드하세요.
+빌드는 레포 루트에서 노트북을 실행하므로 이 레포의 `nxt_data_api`를 그대로 씁니다. `krx_data_api`는 설치된 패키지를 씁니다. 넥스트레이드와 KRX 모두 로그인이 필요 없습니다(KRX는 2026-12-25부터). `nxt_helper.py`를 고치면 모든 노트북을 다시 빌드하세요.
